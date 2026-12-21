@@ -10,14 +10,20 @@
   // 只在文章/頁面顯示評論（路徑含日期或 about/links）
   if (!/^\/\d{4}\//.test(path) && !/^\/(about|links)\//.test(path)) return;
   function esc(s) { return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+  var INP = "display:block;width:100%;box-sizing:border-box;background:#fffdf7;border:1px solid #cbbfa8;" +
+    "border-radius:4px;padding:9px 12px;margin-bottom:10px;font-family:inherit;font-size:16px;color:#2e2418;";
   var box = document.createElement("section");
   box.id = "fn-comments";
-  box.innerHTML = "<h3>留 言</h3><p id='fn-views' style='color:#7a6a55;font-size:.9em'></p><div id='fn-list'>載入中…</div>" +
-    "<form class='fn-form' id='fn-form'>" +
-    "<input name='nickname' placeholder='暱稱（必填）' required maxlength='30'>" +
-    "<input name='email' type='email' placeholder='信箱（選填，不公開）' maxlength='80'>" +
-    "<textarea name='content' placeholder='寫下你的想法…' required maxlength='2000'></textarea>" +
-    "<button type='submit'>送出留言</button><div class='fn-msg' id='fn-msg'></div></form>";
+  box.style.cssText = "display:block;clear:both;width:100%;max-width:889px;margin:2.5em auto 1em;" +
+    "border-top:3px double #cbbfa8;padding:1.2em 4px 0;box-sizing:border-box";
+  box.innerHTML = "<h3 style='color:#4a3b2a;letter-spacing:4px'>留 言</h3><p id='fn-views' style='color:#7a6a55;font-size:.9em'></p><div id='fn-list'>載入中…</div>" +
+    "<form class='fn-form' id='fn-form' style='display:block;width:100%;margin-top:1.4em'>" +
+    "<input name='nickname' placeholder='暱稱（必填）' required maxlength='30' style='" + INP + "'>" +
+    "<input name='email' type='email' placeholder='信箱（選填，不公開）' maxlength='80' style='" + INP + "'>" +
+    "<textarea name='content' placeholder='寫下你的想法…' required maxlength='2000' style='" + INP + "min-height:100px;resize:vertical'></textarea>" +
+    "<button type='submit' style='display:inline-block;background:#8a5a3b;color:#fdf6ec;border:1px solid #8a5a3b;" +
+    "border-radius:4px;padding:9px 26px;font-family:inherit;letter-spacing:4px;cursor:pointer'>送出留言</button>" +
+    "<div class='fn-msg' id='fn-msg' style='color:#5c7247;font-size:.9em;margin-top:8px'></div></form>";
   var board = document.querySelector("#board .container") || document.querySelector("#board");
   if (board) board.appendChild(box); else document.body.appendChild(box);
   function load() {
