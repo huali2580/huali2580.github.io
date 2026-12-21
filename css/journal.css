@@ -1,0 +1,24 @@
+/* 風的筆記 · 文青手帳風（與後台一致） */
+body{font-family:"Noto Serif TC","Songti TC","PMingLiU",serif !important}
+.navbar,.header-inner,.banner{text-shadow:none}
+#board{border:1px solid #cbbfa8;box-shadow:0 2px 10px rgba(74,59,42,.08);border-radius:6px}
+.post-content h1,.post-content h2,.post-content h3{color:#4a3b2a;border-bottom:1px dashed #cbbfa8;padding-bottom:.3em}
+.post-content blockquote{border-left:3px double #8a5a3b;background:#fffdf7;color:#7a6a55}
+.post-content code{background:#f3ecdc;color:#a4442f}
+.index-card{border-bottom:1px dashed #cbbfa8}
+.tag,.category{border:1px dashed #8a5a3b !important;color:#8a5a3b !important;background:transparent !important}
+footer{letter-spacing:2px}
+/* 自建評論 */
+#fn-comments{margin:2.5em 0 1em;border-top:3px double #cbbfa8;padding-top:1.2em}
+#fn-comments h3{color:#4a3b2a;letter-spacing:4px}
+.fn-item{border-bottom:1px dashed #cbbfa8;padding:12px 2px}
+.fn-meta{color:#7a6a55;font-size:.85em;margin-bottom:4px}
+.fn-meta b{color:#8a5a3b}
+.fn-form{margin-top:1.4em}
+.fn-form input,.fn-form textarea{width:100%;background:#fffdf7;border:1px solid #cbbfa8;border-radius:4px;
+padding:9px 12px;margin-bottom:10px;font-family:inherit;font-size:16px;color:#4a3b2a}
+.fn-form textarea{min-height:100px;resize:vertical}
+.fn-form button{background:#8a5a3b;color:#fdf6ec;border:1px solid #8a5a3b;border-radius:4px;
+padding:9px 26px;font-family:inherit;letter-spacing:4px;cursor:pointer}
+.fn-form button:hover{background:#a4442f}
+.fn-msg{color:#5c7247;font-size:.9em;margin-top:8px}
