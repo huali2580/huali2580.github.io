@@ -3,3 +3,10 @@
 .post-content,.markdown-body{color:#2e2418 !important;font-size:17px;line-height:1.9}
 .post-content p,.markdown-body p{color:#2e2418 !important}
 .index-excerpt{color:#5a4a38 !important}
+
+/* 評論區版面修正 */
+#fn-comments{display:block;clear:both;width:100%;max-width:100%;margin:2.5em 0 1em;padding:0 4px}
+.fn-form{display:block;width:100%}
+.fn-form input,.fn-form textarea{display:block;width:100% !important;float:none}
+.fn-form button{display:inline-block}
+.fn-item{display:block;width:100%}
