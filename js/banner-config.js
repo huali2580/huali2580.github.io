@@ -1,1 +1,1 @@
-window.FN_BANNER={"enabled": true, "mode": "random", "images": ["https://img.xiaoeis.cc/PicGo/20260622005336718.JPG", "https://img.xiaoeis.cc/PicGo/20260622005336719.JPG"]};
+window.FN_BANNER={"enabled": false, "mode": "random", "images": ["https://img.xiaoeis.cc/PicGo/20260622005336718.JPG", "https://img.xiaoeis.cc/PicGo/20260622005336719.JPG"]};
