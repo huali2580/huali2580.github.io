@@ -5,8 +5,8 @@
     var b = document.querySelector(".banner");
     if (!b) return;
     var h = cfg.height || (cfg.enabled ? 100 : 38);
-    b.style.height = h + "vh";
-    b.style.minHeight = "220px";
+    b.style.setProperty("height", h + "vh", "important");
+    b.style.setProperty("min-height", "220px", "important");
     if (!cfg.enabled || !cfg.images || !cfg.images.length) {
       b.style.backgroundImage = "none";
       b.style.backgroundColor = "#e9dfc9";
