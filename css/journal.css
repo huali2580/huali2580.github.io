@@ -22,3 +22,27 @@ padding:9px 12px;margin-bottom:10px;font-family:inherit;font-size:16px;color:#4a
 padding:9px 26px;font-family:inherit;letter-spacing:4px;cursor:pointer}
 .fn-form button:hover{background:#a4442f}
 .fn-msg{color:#5c7247;font-size:.9em;margin-top:8px}
+
+/* 強制手帳風配色（覆蓋主題預設） */
+body{background:#f3ecdc !important;color:#4a3b2a !important}
+#navbar{background:#4a3b2a !important}
+#navbar a,#navbar .navbar-brand{color:#faf6ee !important}
+.header-inner{background:rgba(74,59,42,.45) !important}
+.banner .mask{background:rgba(74,59,42,.35) !important}
+#board,.board{background:#faf6ee !important}
+a{color:#8a5a3b}
+a:hover{color:#a4442f}
+.post-title a,.index-header a{color:#4a3b2a !important}
+.index-excerpt,.post-meta,.index-meta{color:#7a6a55 !important}
+.pagination .page-number.current{background:#8a5a3b !important;border-color:#8a5a3b !important}
+footer{background:#f3ecdc;color:#7a6a55}
+/* 評論區寬度約束 */
+#fn-comments{max-width:720px;width:92%;margin:2.5em auto 1em;box-sizing:border-box}
+#fn-comments *{box-sizing:border-box}
+@media(max-width:640px){
+  #fn-comments{width:94%;font-size:14px}
+  #fn-comments h3{font-size:17px;letter-spacing:3px}
+  .fn-form input,.fn-form textarea{padding:8px 10px;font-size:15px}
+  .fn-form button{padding:8px 20px;width:100%}
+  .fn-item{padding:9px 2px}
+}
