@@ -18,8 +18,8 @@
     "<input name='email' type='email' placeholder='信箱（選填，不公開）' maxlength='80'>" +
     "<textarea name='content' placeholder='寫下你的想法…' required maxlength='2000'></textarea>" +
     "<button type='submit'>送出留言</button><div class='fn-msg' id='fn-msg'></div></form>";
-  var col = document.querySelector(".col-lg-8") || document.querySelector("#board .container");
-  if (col) col.appendChild(box); else document.body.appendChild(box);
+  var board = document.querySelector("#board .container") || document.querySelector("#board");
+  if (board) board.appendChild(box); else document.body.appendChild(box);
   function load() {
     fetch(API + "/api/comments?path=" + encodeURIComponent(path))
       .then(function (r) { return r.json(); })
