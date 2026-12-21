@@ -43,3 +43,5 @@ padding:9px 26px;font-family:inherit;letter-spacing:4px;cursor:pointer}
   .fn-item{padding:9px 2px}
   .post-content,.markdown-body{font-size:16px}
 }
+main{padding-top:0 !important}
+#board{margin-top:-2rem !important}
