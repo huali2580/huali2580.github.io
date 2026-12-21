@@ -6,6 +6,8 @@
     if (!b) return;
     var h = cfg.height || (cfg.enabled ? 100 : 38);
     b.style.setProperty("height", h + "vh", "important");
+    var hd = b.closest("header");
+    if (hd) hd.style.setProperty("height", h + "vh", "important");
     b.style.setProperty("min-height", "220px", "important");
     if (!cfg.enabled || !cfg.images || !cfg.images.length) {
       b.style.backgroundImage = "none";
@@ -22,6 +24,8 @@
     b.style.backgroundSize = "cover";
     b.style.backgroundPosition = "center";
   }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", apply);
-  else apply();
+  apply();
+  document.addEventListener("DOMContentLoaded", apply);
+  window.addEventListener("load", apply);
+  setTimeout(apply, 600); setTimeout(apply, 1500);
 })();
