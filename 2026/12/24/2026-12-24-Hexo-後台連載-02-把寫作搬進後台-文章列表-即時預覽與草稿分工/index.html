@@ -1,0 +1,746 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-TW" data-default-color-scheme=auto>
+
+
+
+<head>
+  <meta charset="UTF-8">
+
+  <link rel="apple-touch-icon" sizes="76x76" href="/img/fluid.png">
+  <link rel="icon" href="/img/favicon.png">
+  
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+  <meta name="theme-color" content="#4a3b2a">
+  <meta name="author" content="Qin風">
+  <meta name="keywords" content="">
+  
+    <meta name="description" content="上一篇把地基打好：Hexo 負責產生網站。這一篇談日常寫作——怎麼在手機上打開後台，就能找到文章、邊寫邊看、存成草稿，而不是先找電腦。  先想清楚分工：後台只改檔案我給後台定的規矩只有一條：後台不產生網站，只讀寫 Markdown 檔案。文章列表就是去讀 source&#x2F;_posts 資料夾，編輯就是改那個 .md 檔，發布就是改 front matter 裡的狀態欄位，之後交給 Hexo 重新產">
+<meta property="og:type" content="article">
+<meta property="og:title" content="【Hexo 後台連載 02】把寫作搬進後台：文章列表、即時預覽與草稿分工">
+<meta property="og:url" content="https://blog.xiaoeis.cc/2026/12/24/2026-12-24-Hexo-%E5%BE%8C%E5%8F%B0%E9%80%A3%E8%BC%89-02-%E6%8A%8A%E5%AF%AB%E4%BD%9C%E6%90%AC%E9%80%B2%E5%BE%8C%E5%8F%B0-%E6%96%87%E7%AB%A0%E5%88%97%E8%A1%A8-%E5%8D%B3%E6%99%82%E9%A0%90%E8%A6%BD%E8%88%87%E8%8D%89%E7%A8%BF%E5%88%86%E5%B7%A5/index.html">
+<meta property="og:site_name" content="風的筆記">
+<meta property="og:description" content="上一篇把地基打好：Hexo 負責產生網站。這一篇談日常寫作——怎麼在手機上打開後台，就能找到文章、邊寫邊看、存成草稿，而不是先找電腦。  先想清楚分工：後台只改檔案我給後台定的規矩只有一條：後台不產生網站，只讀寫 Markdown 檔案。文章列表就是去讀 source&#x2F;_posts 資料夾，編輯就是改那個 .md 檔，發布就是改 front matter 裡的狀態欄位，之後交給 Hexo 重新產">
+<meta property="og:locale" content="zh_TW">
+<meta property="article:published_time" content="2026-12-24T11:23:00.000Z">
+<meta property="article:modified_time" content="2026-12-24T11:28:22.751Z">
+<meta property="article:author" content="Qin風">
+<meta property="article:tag" content="Hexo">
+<meta property="article:tag" content="部落格">
+<meta property="article:tag" content="自建後台">
+<meta property="article:tag" content="Markdown">
+<meta name="twitter:card" content="summary_large_image">
+  
+  
+  
+  <title>【Hexo 後台連載 02】把寫作搬進後台：文章列表、即時預覽與草稿分工 - 風的筆記</title>
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/github-markdown-css/4.0.0/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/hint.css/2.7.0/hint.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.css" />
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css">
+
+
+<link  rel="stylesheet" href="/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
+  
+
+
+
+  
+<link rel="stylesheet" href="/css/journal.css?v=7.css">
+
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"blog.xiaoeis.cc","root":"/","version":"1.9.8","typing":{"enable":false,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#a4442f","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":true,"follow_dnt":"flase","baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":"0nGT8KdIV5KDJ5kdzXUpqkl0-MdYXbMMI","app_key":"Pok8wm5pLzyfNegp3ROoI48E","server_url":"https://0ngt8kdi.api.lncldglobal.com","path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/js/utils.js" ></script>
+  <script  src="/js/color-schema.js" ></script>
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+    
+  
+
+
+
+  
+<meta name="generator" content="Hexo 7.3.0"></head>
+
+
+<body>
+  
+
+  <header>
+    
+
+<div class="header-inner" style="height: 70vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/">
+      <strong>風的筆記</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/" target="_self">
+                <i class="iconfont icon-home-fill"></i>
+                <span>首頁</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/archives/" target="_self">
+                <i class="iconfont icon-archive-fill"></i>
+                <span>歸檔</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/categories/" target="_self">
+                <i class="iconfont icon-category-fill"></i>
+                <span>分類</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/tags/" target="_self">
+                <i class="iconfont icon-tags-fill"></i>
+                <span>標籤</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/about/" target="_self">
+                <i class="iconfont icon-user-fill"></i>
+                <span>關於</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/links/" target="_self">
+                <i class="iconfont icon-link-fill"></i>
+                <span>連結</span>
+              </a>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <i class="iconfont icon-search"></i>
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
+              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+  
+
+<div id="banner" class="banner" parallax=true
+     style="background: url('/img/default.png') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle">【Hexo 後台連載 02】把寫作搬進後台：文章列表、即時預覽與草稿分工</span>
+          
+        </div>
+
+        
+          
+  <div class="mt-3">
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2026-12-24 19:23" pubdate>
+          2026年12月24日 晚上
+        </time>
+      </span>
+    
+  </div>
+
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          1.6k 字
+        
+      </span>
+    
+
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-clock-fill"></i>
+        
+        
+        
+          14 分鐘
+        
+      </span>
+    
+
+    
+    
+      
+        <span id="leancloud-page-views-container" class="post-meta" style="display: none">
+          <i class="iconfont icon-eye" aria-hidden="true"></i>
+          <span id="leancloud-page-views"></span> 次
+        </span>
+        
+      
+      
+    
+  </div>
+
+
+        
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+</div>
+
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+
+    </div>
+
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            <h1 id="seo-header">【Hexo 後台連載 02】把寫作搬進後台：文章列表、即時預覽與草稿分工</h1>
+            
+            
+              <div class="markdown-body">
+                
+                <blockquote>
+<p>上一篇把地基打好：Hexo 負責產生網站。這一篇談日常寫作——怎麼在手機上打開後台，就能找到文章、邊寫邊看、存成草稿，而不是先找電腦。</p>
+</blockquote>
+<h2 id="先想清楚分工：後台只改檔案"><a href="#先想清楚分工：後台只改檔案" class="headerlink" title="先想清楚分工：後台只改檔案"></a>先想清楚分工：後台只改檔案</h2><p>我給後台定的規矩只有一條：<strong>後台不產生網站，只讀寫 Markdown 檔案</strong>。文章列表就是去讀 <code>source/_posts</code> 資料夾，編輯就是改那個 <code>.md</code> 檔，發布就是改 front matter 裡的狀態欄位，之後交給 Hexo 重新產生。</p>
+<p>這樣分工的好處是，後台壞了，文章還在；哪天不用後台了，回到編輯器照樣能寫。工具是暫時的，檔案是長久的。</p>
+<h2 id="第一步：文章列表，其實就是讀資料夾"><a href="#第一步：文章列表，其實就是讀資料夾" class="headerlink" title="第一步：文章列表，其實就是讀資料夾"></a>第一步：文章列表，其實就是讀資料夾</h2><p>列表頁不需要資料庫。後端掃一遍 <code>_posts</code>，把每個檔案開頭的 front matter 解析出來，就有標題、日期、標籤和狀態。用 Python 示意核心邏輯：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br></pre></td><td class="code"><pre><code class="hljs python"><span class="hljs-keyword">from</span> pathlib <span class="hljs-keyword">import</span> Path<br><span class="hljs-keyword">import</span> re<br><br>POSTS_DIR = Path(<span class="hljs-string">&quot;source/_posts&quot;</span>)<br><br><span class="hljs-keyword">def</span> <span class="hljs-title function_">parse_front_matter</span>(<span class="hljs-params">text</span>):<br>    <span class="hljs-comment"># front matter 是檔案開頭兩條 --- 之間的 YAML 區塊</span><br>    <span class="hljs-keyword">match</span> = re.<span class="hljs-keyword">match</span>(<span class="hljs-string">r&quot;^---\n(.*?)\n---\n&quot;</span>, text, re.S)<br>    <span class="hljs-keyword">if</span> <span class="hljs-keyword">not</span> <span class="hljs-keyword">match</span>:<br>        <span class="hljs-keyword">return</span> &#123;&#125;, text<br>    meta = &#123;&#125;<br>    <span class="hljs-keyword">for</span> line <span class="hljs-keyword">in</span> <span class="hljs-keyword">match</span>.group(<span class="hljs-number">1</span>).splitlines():<br>        <span class="hljs-comment"># 只處理簡單的 key: value，標籤清單另外處理</span><br>        <span class="hljs-keyword">if</span> <span class="hljs-string">&quot;:&quot;</span> <span class="hljs-keyword">in</span> line <span class="hljs-keyword">and</span> <span class="hljs-keyword">not</span> line.startswith(<span class="hljs-string">&quot; &quot;</span>):<br>            key, value = line.split(<span class="hljs-string">&quot;:&quot;</span>, <span class="hljs-number">1</span>)<br>            meta[key.strip()] = value.strip()<br>    <span class="hljs-keyword">return</span> meta, text[<span class="hljs-keyword">match</span>.end():]<br><br><span class="hljs-keyword">def</span> <span class="hljs-title function_">list_posts</span>():<br>    posts = []<br>    <span class="hljs-keyword">for</span> path <span class="hljs-keyword">in</span> <span class="hljs-built_in">sorted</span>(POSTS_DIR.glob(<span class="hljs-string">&quot;*.md&quot;</span>), reverse=<span class="hljs-literal">True</span>):<br>        meta, _ = parse_front_matter(path.read_text(encoding=<span class="hljs-string">&quot;utf-8&quot;</span>))<br>        posts.append(&#123;<br>            <span class="hljs-string">&quot;file&quot;</span>: path.name,<br>            <span class="hljs-string">&quot;title&quot;</span>: meta.get(<span class="hljs-string">&quot;title&quot;</span>, path.stem),<br>            <span class="hljs-string">&quot;date&quot;</span>: meta.get(<span class="hljs-string">&quot;date&quot;</span>, <span class="hljs-string">&quot;&quot;</span>),<br>            <span class="hljs-comment"># 草稿判斷看 published，原因下一節說明</span><br>            <span class="hljs-string">&quot;is_draft&quot;</span>: meta.get(<span class="hljs-string">&quot;published&quot;</span>) == <span class="hljs-string">&quot;false&quot;</span>,<br>        &#125;)<br>    <span class="hljs-keyword">return</span> posts<br></code></pre></td></tr></table></figure>
+
+<p>實作時我另外注意兩件事：一是列表要能搜尋和依狀態篩選，文章一多，靠捲動找文很痛苦；二是手機上列表一列只放標題、日期和狀態徽章，操作按鈕不要擠在一起，手指點錯比少一個功能更惱人。</p>
+<h2 id="第二步：Markdown-即時預覽，左寫右看"><a href="#第二步：Markdown-即時預覽，左寫右看" class="headerlink" title="第二步：Markdown 即時預覽，左寫右看"></a>第二步：Markdown 即時預覽，左寫右看</h2><p>編輯頁的核心體驗是「打字就看到排版」。做法不難：前端用 Markdown 解析器把文字轉成 HTML，塞進預覽區。我用的是 Marked，概念如下：</p>
+<figure class="highlight html"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><code class="hljs html"><span class="hljs-tag">&lt;<span class="hljs-name">textarea</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;editor&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">textarea</span>&gt;</span><br><span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;preview&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span><br><span class="hljs-tag">&lt;<span class="hljs-name">script</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;module&quot;</span>&gt;</span><span class="language-javascript"></span><br><span class="language-javascript">  <span class="hljs-keyword">import</span> &#123; marked &#125; <span class="hljs-keyword">from</span> <span class="hljs-string">&quot;marked&quot;</span>;</span><br><span class="language-javascript">  <span class="hljs-keyword">import</span> <span class="hljs-title class_">DOMPurify</span> <span class="hljs-keyword">from</span> <span class="hljs-string">&quot;dompurify&quot;</span>;</span><br><span class="language-javascript"></span><br><span class="language-javascript">  <span class="hljs-keyword">const</span> editor = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">querySelector</span>(<span class="hljs-string">&quot;#editor&quot;</span>);</span><br><span class="language-javascript">  <span class="hljs-keyword">const</span> preview = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">querySelector</span>(<span class="hljs-string">&quot;#preview&quot;</span>);</span><br><span class="language-javascript"></span><br><span class="language-javascript">  editor.<span class="hljs-title function_">addEventListener</span>(<span class="hljs-string">&quot;input&quot;</span>, <span class="hljs-function">() =&gt;</span> &#123;</span><br><span class="language-javascript">    <span class="hljs-comment">// Marked 只負責轉換，不會過濾危險的 HTML</span></span><br><span class="language-javascript">    <span class="hljs-comment">// 所以輸出前一定要再用 DOMPurify 清理，避免 XSS</span></span><br><span class="language-javascript">    preview.<span class="hljs-property">innerHTML</span> = <span class="hljs-title class_">DOMPurify</span>.<span class="hljs-title function_">sanitize</span>(marked.<span class="hljs-title function_">parse</span>(editor.<span class="hljs-property">value</span>));</span><br><span class="language-javascript">  &#125;);</span><br><span class="language-javascript"></span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span><br></code></pre></td></tr></table></figure>
+
+<p>這裡有個容易漏掉的安全點：Marked 官方文件明說它<strong>不做 sanitize</strong>，原文裡混進的惡意 HTML 會原樣輸出。就算後台只有自己用，貼上別人給的內容時也可能中招，所以預覽輸出前過一遍 DOMPurify 是基本功。</p>
+<p>手機上沒有左右兩欄的空間，我的做法是上下切換：寫作和預覽用分頁籤切換，切換時記住捲動位置，來回對照才不會迷路。</p>
+<p>編輯頁還有兩個小地方，做了之後手感差很多。一是自動暫存：打字時每隔幾秒把內容存在瀏覽器本機，手機切出去回訊息、瀏覽器被系統回收，回來都還在，不會整段消失。二是離開提醒：改過還沒存檔就按返回，先跳出確認。寫作工具最怕的不是功能少，而是寫好的字不見；這兩個小機制成本不高，卻是讓人敢在手機上寫長文的前提。存檔按鈕我也故意分成「存草稿」和「發布」兩個，位置分開、顏色不同，避免手滑把沒寫完的東西送上線。</p>
+<h2 id="第三步：草稿與發布，分工要分到欄位"><a href="#第三步：草稿與發布，分工要分到欄位" class="headerlink" title="第三步：草稿與發布，分工要分到欄位"></a>第三步：草稿與發布，分工要分到欄位</h2><p>這是整篇最重要、也最容易踩坑的一節。</p>
+<p>Hexo 官方有兩種草稿機制：一是把檔案放在 <code>source/_drafts</code>，預設不會被產生，用 <code>hexo publish</code> 才搬進 <code>_posts</code>；二是 front matter 的 <code>published</code> 欄位，官方文件寫明 <code>_posts</code> 裡的文章預設 <code>published: true</code>，設成 <code>false</code> 就不會發布。</p>
+<p>我的後台把所有文章都放在 <code>_posts</code> 統一管理，所以靠的是第二種。但我踩過一個坑：只寫 <code>draft: true</code> 是不夠的——Hexo 不認這個欄位，文章照樣會出現在正式站。正確的草稿寫法要兩個一起：</p>
+<figure class="highlight yaml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><code class="hljs yaml"><span class="hljs-meta">---</span><br><span class="hljs-attr">title:</span> <span class="hljs-string">我的草稿</span><br><span class="hljs-attr">date:</span> <span class="hljs-number">2026-12-24 20:00:00</span><br><span class="hljs-attr">tags:</span><br>  <span class="hljs-bullet">-</span> <span class="hljs-string">生活</span><br><span class="hljs-attr">categories:</span><br>  <span class="hljs-bullet">-</span> <span class="hljs-string">隨筆</span><br><span class="hljs-attr">draft:</span> <span class="hljs-literal">true</span><br><span class="hljs-attr">published:</span> <span class="hljs-literal">false</span><br><span class="hljs-meta">---</span><br></code></pre></td></tr></table></figure>
+
+<p><code>draft: true</code> 給後台列表顯示狀態用，<code>published: false</code> 才是真正擋住 Hexo 產生的那一道門。發布時後台把這兩行拿掉（或改成發布狀態），再觸發重新產生，文章才上線。</p>
+<p>還有一條我給自己定的驗證習慣：<strong>存完草稿，去正式站首頁確認它沒有出現</strong>。狀態欄位寫對了不算數，公開頁面看不到，才算真的存成草稿。自動化流程裡這一步只要幾秒，卻能擋下最尷尬的那種意外。</p>
+<h2 id="常見錯誤整理"><a href="#常見錯誤整理" class="headerlink" title="常見錯誤整理"></a>常見錯誤整理</h2><ol>
+<li><strong>只寫 <code>draft: true</code> 就以為是草稿</strong>：Hexo 會照常發布，必須同時有 <code>published: false</code>，或改用 <code>_drafts</code> 資料夾。</li>
+<li><strong>標籤寫成一行分號分隔</strong>：YAML 清單要每個標籤一行、前面加 <code>- </code>，寫錯格式主題可能直接不顯示標籤。</li>
+<li><strong>預覽沒做 sanitize</strong>：Marked 不過濾 HTML，預覽區直接 <code>innerHTML</code> 等於開門給 XSS，記得配 DOMPurify。</li>
+<li><strong>後台自己存一份資料庫</strong>：文章同時存在檔案和資料庫，遲早兩邊不一致。以檔案為唯一真相，後台只是它的編輯介面。</li>
+</ol>
+<h2 id="這一篇先到這裡"><a href="#這一篇先到這裡" class="headerlink" title="這一篇先到這裡"></a>這一篇先到這裡</h2><p>寫作流程搬進後台之後，我在手機上就能完成「找文章、改字、看預覽、存草稿」這一圈。剩下最常卡住的是圖片：手機拍的照片怎麼進文章、放哪裡、連結怎麼寫才不會斷。</p>
+<p><strong>下一篇預告</strong>：圖片上傳與管理——把照片送上物件儲存、自動產生 Markdown 連結，以及為什麼我不把圖片塞進 Git 倉庫。</p>
+<h2 id="參考連結"><a href="#參考連結" class="headerlink" title="參考連結"></a>參考連結</h2><ul>
+<li>Hexo 官方文件（寫作與草稿，繁體中文）：<a target="_blank" rel="noopener" href="https://hexo.io/zh-tw/docs/writing.html">https://hexo.io/zh-tw/docs/writing.html</a></li>
+<li>Hexo 官方文件（Front-matter，繁體中文）：<a target="_blank" rel="noopener" href="https://hexo.io/zh-tw/docs/front-matter">https://hexo.io/zh-tw/docs/front-matter</a></li>
+<li>Marked 官方文件（含 sanitize 警告）：<a target="_blank" rel="noopener" href="https://marked.js.org/?utm_source=open-source-tools.com&utm_medium=referral&utm_campaign=tool_resources_marked&utm_content=official_website">https://marked.js.org/?utm_source=open-source-tools.com&amp;utm_medium=referral&amp;utm_campaign=tool_resources_marked&amp;utm_content=official_website</a></li>
+</ul>
+
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/%E5%B0%88%E6%A1%88%E9%80%A3%E8%BC%89/" class="category-chain-item">專案連載</a>
+  
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
+  
+    <div class="post-meta">
+      <i class="iconfont icon-tags"></i>
+      
+        <a href="/tags/Hexo/" class="print-no-link">#Hexo</a>
+      
+        <a href="/tags/%E9%83%A8%E8%90%BD%E6%A0%BC/" class="print-no-link">#部落格</a>
+      
+        <a href="/tags/%E8%87%AA%E5%BB%BA%E5%BE%8C%E5%8F%B0/" class="print-no-link">#自建後台</a>
+      
+        <a href="/tags/Markdown/" class="print-no-link">#Markdown</a>
+      
+    </div>
+  
+</div>
+
+
+              
+  
+
+  <div class="license-box my-3">
+    <div class="license-title">
+      <div>【Hexo 後台連載 02】把寫作搬進後台：文章列表、即時預覽與草稿分工</div>
+      <div>https://blog.xiaoeis.cc/2026/12/24/2026-12-24-Hexo-後台連載-02-把寫作搬進後台-文章列表-即時預覽與草稿分工/</div>
+    </div>
+    <div class="license-meta">
+      
+        <div class="license-meta-item">
+          <div>作者</div>
+          <div>Qin風</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>發布於</div>
+          <div>2026年12月24日</div>
+        </div>
+      
+      
+      
+        <div class="license-meta-item">
+          <div>許可協議</div>
+          <div>
+            
+              
+              
+                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="BY - 署名">
+                    <i class="iconfont icon-cc-by"></i>
+                  </span>
+                </a>
+              
+            
+          </div>
+        </div>
+      
+    </div>
+    <div class="license-icon iconfont"></div>
+  </div>
+
+
+
+              
+                <div class="post-prevnext my-3">
+                  <article class="post-prev col-6">
+                    
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                      <a href="/2026/12/23/2026-12-23-Hexo-%E5%BE%8C%E5%8F%B0%E9%80%A3%E8%BC%89-01-%E7%82%BA%E4%BB%80%E9%BA%BC%E6%88%91%E7%95%99%E8%91%97-Hexo-%E5%8D%BB%E8%87%AA%E5%B7%B1%E5%81%9A%E4%B8%80%E5%80%8B%E5%BE%8C%E5%8F%B0/" title="【Hexo 後台連載 01】為什麼我留著 Hexo，卻自己做一個後台">
+                        <span class="hidden-mobile">【Hexo 後台連載 01】為什麼我留著 Hexo，卻自己做一個後台</span>
+                        <span class="visible-mobile">下一篇</span>
+                        <i class="iconfont icon-arrowright"></i>
+                      </a>
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+  
+  
+
+
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+  <aside class="sidebar" style="margin-left: -1rem">
+    <div id="toc">
+  <p class="toc-header">
+    <i class="iconfont icon-list"></i>
+    <span>目錄</span>
+  </p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+
+
+  </aside>
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+
+
+
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜尋</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">關鍵字</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+  
+    <div class="footer-content">
+       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a>
+    </div>
+  
+  
+    <div class="statistics">
+  
+  
+
+  
+    
+      <span id="leancloud-site-pv-container" style="display: none">
+        總訪問量 
+        <span id="leancloud-site-pv"></span>
+         次
+      </span>
+    
+    
+      <span id="leancloud-site-uv-container" style="display: none">
+        總訪客數 
+        <span id="leancloud-site-uv"></span>
+         人
+      </span>
+    
+    
+
+  
+
+</div>
+
+  
+  
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="https://lib.baomitu.com/jquery/3.6.4/jquery.min.js" ></script>
+<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
+<script  src="/js/events.js" ></script>
+<script  src="/js/plugins.js" ></script>
+
+
+
+
+
+  
+    <script  src="/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/tocbot/4.20.1/tocbot.min.js', function() {
+    var toc = jQuery('#toc');
+    if (toc.length === 0 || !window.tocbot) { return; }
+    var boardCtn = jQuery('#board-ctn');
+    var boardTop = boardCtn.offset().top;
+
+    window.tocbot.init(Object.assign({
+      tocSelector     : '#toc-body',
+      contentSelector : '.markdown-body',
+      linkClass       : 'tocbot-link',
+      activeLinkClass : 'tocbot-active-link',
+      listClass       : 'tocbot-list',
+      isCollapsedClass: 'tocbot-is-collapsed',
+      collapsibleClass: 'tocbot-is-collapsible',
+      scrollSmooth    : true,
+      includeTitleTags: true,
+      headingsOffset  : -boardTop,
+    }, CONFIG.toc));
+    if (toc.find('.toc-list-item').length > 0) {
+      toc.css('visibility', 'visible');
+    }
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('tocbot' in window) {
+        tocbot.refresh();
+        var toc = jQuery('#toc');
+        if (toc.length === 0 || !tocbot) {
+          return;
+        }
+        if (toc.find('.toc-list-item').length > 0) {
+          toc.css('visibility', 'visible');
+        }
+      }
+    });
+  });
+</script>
+
+
+  <script src=https://lib.baomitu.com/clipboard.js/2.0.11/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/anchor-js/5.0.0/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('anchors' in window) {
+        anchors.removeAll();
+        var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+        var res = [];
+        for (var item of el) {
+          res.push('.markdown-body > ' + item.trim());
+        }
+        if (CONFIG.anchorjs.placement === 'left') {
+          anchors.options.class = 'anchorjs-link-left';
+        }
+        anchors.add(res.join(', '));
+      }
+    });
+  });
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.js', function() {
+    Fluid.plugins.fancyBox();
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  <script defer src="/js/leancloud.js" ></script>
+
+  <script  src="/js/local-search.js" ></script>
+
+
+
+
+  
+<script src="/js/comments.js?v=7.js"></script>
+<script src="/js/banner-config.js?v=4.js"></script>
+<script src="/js/banner.js?v=7.js"></script>
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">博客在允許 JavaScript 運行的環境下瀏覽效果更佳</div>
+  </noscript>
+<script src="/live2dw/lib/L2Dwidget.min.js?094cbace49a39548bed64abff5988b05"></script><script>L2Dwidget.init({"pluginRootPath":"live2dw/","pluginJsPath":"lib/","pluginModelPath":"assets/","tagMode":false,"log":false,"model":{"jsonPath":"/live2dw/assets/shizuku.model.json"},"display":{"position":"right","width":150,"height":300},"mobile":{"show":false},"react":{"opacity":0.7}});</script></body>
+</html>
