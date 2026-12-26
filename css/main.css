@@ -835,54 +835,54 @@ i.iconfont {
 }
 :root {
   --color-mode: "light";
-  --body-bg-color: #f3ecdc;
-  --board-bg-color: #faf6ee;
-  --text-color: #4a3b2a;
-  --sec-text-color: #7a6a55;
-  --post-text-color: #4a3b2a;
-  --post-heading-color: #4a3b2a;
-  --post-link-color: #8a5a3b;
-  --link-hover-color: #a4442f;
-  --link-hover-bg-color: #f3ecdc;
-  --line-color: #cbbfa8;
-  --navbar-bg-color: #4a3b2a;
-  --navbar-text-color: #faf6ee;
-  --subtitle-color: #faf6ee;
-  --scrollbar-color: #cbbfa8;
-  --scrollbar-hover-color: #8a5a3b;
+  --body-bg-color: #FFFBEB;
+  --board-bg-color: #FFFDF7;
+  --text-color: #2E2418;
+  --sec-text-color: #5A4A38;
+  --post-text-color: #2E2418;
+  --post-heading-color: #2E2418;
+  --post-link-color: #92400E;
+  --link-hover-color: #A63A2A;
+  --link-hover-bg-color: #FFF3D6;
+  --line-color: #E3D5B8;
+  --navbar-bg-color: #3E2A18;
+  --navbar-text-color: #FFF6E8;
+  --subtitle-color: #FFF6E8;
+  --scrollbar-color: #CBBFA8;
+  --scrollbar-hover-color: #92400E;
   --button-bg-color: transparent;
   --button-hover-bg-color: #f2f3f5;
   --highlight-bg-color: #f6f8fa;
   --inlinecode-bg-color: rgba(175,184,193,0.2);
-  --fold-title-color: #4a3b2a;
-  --fold-border-color: #cbbfa8;
+  --fold-title-color: #2E2418;
+  --fold-border-color: #E3D5B8;
 }
 @media (prefers-color-scheme: dark) {
   :root {
     --color-mode: "dark";
   }
   :root:not([data-user-color-scheme]) {
-    --body-bg-color: #181c27;
-    --board-bg-color: #252d38;
-    --text-color: #c4c6c9;
-    --sec-text-color: #a7a9ad;
-    --post-text-color: #c4c6c9;
-    --post-heading-color: #c4c6c9;
-    --post-link-color: #1589e9;
-    --link-hover-color: #30a9de;
-    --link-hover-bg-color: #364151;
-    --line-color: #435266;
-    --navbar-bg-color: #1f3144;
-    --navbar-text-color: #d0d0d0;
-    --subtitle-color: #d0d0d0;
-    --scrollbar-color: #687582;
-    --scrollbar-hover-color: #9da8b3;
+    --body-bg-color: #241A10;
+    --board-bg-color: #2E2114;
+    --text-color: #E8DCC8;
+    --sec-text-color: #C9B696;
+    --post-text-color: #E8DCC8;
+    --post-heading-color: #E8DCC8;
+    --post-link-color: #D9A05B;
+    --link-hover-color: #E08A6B;
+    --link-hover-bg-color: #352716;
+    --line-color: #4A3823;
+    --navbar-bg-color: #241A10;
+    --navbar-text-color: #E8DCC8;
+    --subtitle-color: #E8DCC8;
+    --scrollbar-color: #4A3823;
+    --scrollbar-hover-color: #D9A05B;
     --button-bg-color: transparent;
     --button-hover-bg-color: #46647e;
     --highlight-bg-color: #303030;
     --inlinecode-bg-color: rgba(99,110,123,0.4);
-    --fold-title-color: #c4c6c9;
-    --fold-border-color: #435266;
+    --fold-title-color: #E8DCC8;
+    --fold-border-color: #4A3823;
   }
   :root:not([data-user-color-scheme]) img {
     -webkit-filter: brightness(0.9);
@@ -900,27 +900,27 @@ i.iconfont {
 }
 @media not print {
   [data-user-color-scheme="dark"] {
-    --body-bg-color: #181c27;
-    --board-bg-color: #252d38;
-    --text-color: #c4c6c9;
-    --sec-text-color: #a7a9ad;
-    --post-text-color: #c4c6c9;
-    --post-heading-color: #c4c6c9;
-    --post-link-color: #1589e9;
-    --link-hover-color: #30a9de;
-    --link-hover-bg-color: #364151;
-    --line-color: #435266;
-    --navbar-bg-color: #1f3144;
-    --navbar-text-color: #d0d0d0;
-    --subtitle-color: #d0d0d0;
-    --scrollbar-color: #687582;
-    --scrollbar-hover-color: #9da8b3;
+    --body-bg-color: #241A10;
+    --board-bg-color: #2E2114;
+    --text-color: #E8DCC8;
+    --sec-text-color: #C9B696;
+    --post-text-color: #E8DCC8;
+    --post-heading-color: #E8DCC8;
+    --post-link-color: #D9A05B;
+    --link-hover-color: #E08A6B;
+    --link-hover-bg-color: #352716;
+    --line-color: #4A3823;
+    --navbar-bg-color: #241A10;
+    --navbar-text-color: #E8DCC8;
+    --subtitle-color: #E8DCC8;
+    --scrollbar-color: #4A3823;
+    --scrollbar-hover-color: #D9A05B;
     --button-bg-color: transparent;
     --button-hover-bg-color: #46647e;
     --highlight-bg-color: #303030;
     --inlinecode-bg-color: rgba(99,110,123,0.4);
-    --fold-title-color: #c4c6c9;
-    --fold-border-color: #435266;
+    --fold-title-color: #E8DCC8;
+    --fold-border-color: #4A3823;
   }
   [data-user-color-scheme="dark"] img {
     -webkit-filter: brightness(0.9);

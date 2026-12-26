@@ -1,47 +1,165 @@
-/* 風的筆記 · 文青手帳風（與後台一致） */
-body{font-family:"Noto Serif TC","Songti TC","PMingLiU",serif !important;background:#f3ecdc !important;color:#4a3b2a !important}
-#navbar{background:#4a3b2a !important}
-#navbar a,#navbar .navbar-brand{color:#faf6ee !important}
-.header-inner{background:rgba(74,59,42,.45) !important}
-.banner .mask{background:rgba(74,59,42,.35) !important}
-#board,.board{background:#faf6ee !important;border:1px solid #cbbfa8;box-shadow:0 2px 10px rgba(74,59,42,.08);border-radius:6px}
-a{color:#8a5a3b}
-a:hover{color:#a4442f}
-.post-title a,.index-header a{color:#4a3b2a !important}
-.index-excerpt,.post-meta,.index-meta{color:#5a4a38 !important}
-.post-content,.markdown-body{color:#2e2418 !important;font-size:17px;line-height:1.9}
-.post-content p,.markdown-body p{color:#2e2418 !important}
-.post-content h1,.post-content h2,.post-content h3{color:#4a3b2a;border-bottom:1px dashed #cbbfa8;padding-bottom:.3em}
-.post-content blockquote{border-left:3px double #8a5a3b;background:#fffdf7;color:#5a4a38}
-.post-content code{background:#f3ecdc;color:#a4442f}
-.index-card{border-bottom:1px dashed #cbbfa8}
-.tag,.category{border:1px dashed #8a5a3b !important;color:#8a5a3b !important;background:transparent !important}
-.pagination .page-number.current{background:#8a5a3b !important;border-color:#8a5a3b !important}
-footer{background:#f3ecdc;color:#7a6a55;letter-spacing:2px}
-/* 自建評論 */
+/* 風的筆記 · 文青手帳風 v8（與後台新設計成套，2026-12-26）
+   暖棕 #92400E / 米紙 #FFFBEB / 朱紅印章 #A63A2A
+   襯線標題 + 無襯線 UI；內文襯線閱讀。對比：主文 14.7:1、次文 8.2:1、連結 6.8:1 */
+:root{
+  --fn-paper:#FFFBEB; --fn-card:#FFFDF7; --fn-ink:#2E2418; --fn-ink2:#5A4A38;
+  --fn-accent:#92400E; --fn-accent2:#7C360C; --fn-red:#A63A2A; --fn-gold:#C08A2D;
+  --fn-line:#E3D5B8; --fn-line2:#CBBFA8;
+  --fn-serif:"Noto Serif TC","Songti TC","PMingLiU",serif;
+  --fn-sans:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  --fn-shadow:0 2px 10px rgba(62,42,24,.08),0 10px 28px rgba(62,42,24,.07);
+  --fn-shadow-lg:0 6px 18px rgba(62,42,24,.12),0 18px 44px rgba(62,42,24,.12);
+  --fn-radius:14px;
+}
+body{font-family:var(--fn-sans) !important;
+  background:
+    radial-gradient(ellipse 90% 420px at 50% -80px,#FFF3D6 0,transparent 70%),
+    repeating-linear-gradient(var(--fn-paper),var(--fn-paper) 31px,#F7EBCB 32px) !important;
+  color:var(--fn-ink) !important;-webkit-font-smoothing:antialiased}
+a{color:var(--fn-accent)}
+a:hover{color:var(--fn-red);text-decoration:underline;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--fn-accent);outline-offset:2px;border-radius:4px}
+::selection{background:#F3E3BC}
+
+/* 頂欄：暖棕 + 朱紅印章，與後台一致 */
+#navbar{background:linear-gradient(180deg,#4A3420,#3E2A18) !important;
+  box-shadow:0 4px 18px rgba(46,36,24,.28)}
+#navbar a,#navbar .navbar-brand{color:#FFF6E8 !important}
+#navbar .navbar-brand{font-family:var(--fn-serif);letter-spacing:4px;font-weight:700}
+#navbar .navbar-brand:before{content:"風";display:inline-flex;align-items:center;justify-content:center;
+  width:30px;height:30px;margin-right:10px;background:var(--fn-red);color:#FFF6E8;
+  font-size:17px;letter-spacing:0;border-radius:6px;transform:rotate(-3deg);
+  box-shadow:inset 0 0 0 2px rgba(255,246,232,.45);vertical-align:-5px}
+#navbar .nav-link{display:inline-flex;align-items:center;gap:5px;min-height:44px;
+  padding:8px 14px !important;border-radius:999px;letter-spacing:2px;
+  transition:background .18s ease}
+#navbar .nav-link:hover{background:rgba(255,246,222,.16);text-decoration:none}
+#navbar-toggler-btn{min-width:48px;min-height:48px}
+.header-inner{background:rgba(62,42,24,.45) !important}
+.banner .mask{background:rgba(62,42,24,.35) !important}
+.banner-text,.subtitle{font-family:var(--fn-serif);letter-spacing:5px}
+
+/* 主面板：手帳卡片 */
+main{padding-top:0 !important}
+#board,.board{background:var(--fn-card) !important;border:1px solid var(--fn-line);
+  box-shadow:var(--fn-shadow);border-radius:var(--fn-radius);margin-top:-2rem !important}
+
+/* 首頁文章卡 */
+.index-card{border-bottom:1px dashed var(--fn-line2);padding:1.4rem .4rem;
+  transition:background .18s ease;border-radius:10px}
+.index-card:hover{background:#FFF8E6}
+.index-header{font-family:var(--fn-serif);letter-spacing:1px}
+.index-header a,.post-title a{color:var(--fn-ink) !important}
+.index-header a:hover,.post-title a:hover{color:var(--fn-accent) !important;text-decoration:none}
+.index-excerpt{color:var(--fn-ink2) !important;line-height:1.85}
+.post-meta,.index-meta,.index-btm{color:var(--fn-ink2) !important;font-size:.92rem}
+.post-metas a{color:var(--fn-accent)}
+.tag,.category{display:inline-flex;align-items:center;min-height:32px;
+  border:1px solid var(--fn-accent) !important;color:var(--fn-accent2) !important;
+  background:#FFF3D6 !important;border-radius:999px !important;
+  padding:2px 12px !important;margin:2px 4px 2px 0}
+.tag:hover,.category:hover{background:var(--fn-accent) !important;color:#fff !important;text-decoration:none}
+
+/* 文章閱讀 */
+.post-title{font-family:var(--fn-serif);letter-spacing:2px;color:var(--fn-ink)}
+.post-content,.markdown-body{font-family:var(--fn-serif);color:var(--fn-ink) !important;
+  font-size:17.5px;line-height:1.95;letter-spacing:.02em}
+.post-content p,.markdown-body p{color:var(--fn-ink) !important;margin-bottom:1.15em}
+.post-content h1,.post-content h2,.post-content h3,.post-content h4{
+  font-family:var(--fn-serif);color:var(--fn-ink);letter-spacing:2px;
+  border-bottom:1px dashed var(--fn-line2);padding-bottom:.3em;margin-top:1.6em}
+.post-content h2{border-bottom:none;border-left:4px solid var(--fn-red);padding-left:12px}
+.post-content a{color:var(--fn-accent);text-decoration:underline;text-underline-offset:3px;
+  text-decoration-color:rgba(146,64,14,.4)}
+.post-content a:hover{color:var(--fn-red)}
+.post-content blockquote{border-left:3px double var(--fn-accent);background:#FFF8E6;
+  color:var(--fn-ink2);border-radius:0 10px 10px 0;padding:.8em 1.1em}
+.post-content code{background:#F7EBCB;color:var(--fn-red);border-radius:5px;padding:.1em .4em}
+.post-content pre{border:1px solid var(--fn-line);border-radius:12px;box-shadow:var(--fn-shadow)}
+.post-content img{border-radius:12px;box-shadow:var(--fn-shadow)}
+.post-content table{border:1px solid var(--fn-line);border-radius:12px;overflow:hidden}
+.post-content th{background:#FFF3D6;color:var(--fn-ink)}
+.post-content td,.post-content th{border-color:var(--fn-line) !important}
+
+/* 分頁 / 歸檔 / 分類標籤頁 */
+.pagination .page-number,.pagination .extend{display:inline-flex;align-items:center;justify-content:center;
+  min-width:44px;min-height:44px;border-radius:999px;color:var(--fn-accent2)}
+.pagination .page-number.current{background:var(--fn-accent) !important;
+  border-color:var(--fn-accent) !important;color:#fff !important;font-weight:700;
+  box-shadow:0 4px 12px rgba(146,64,14,.28)}
+.pagination a:hover{background:#F3E3BC;text-decoration:none}
+.list-group-item{background:transparent;border-color:var(--fn-line);color:var(--fn-ink)}
+.category-chain-item,.tagcloud a{color:var(--fn-accent2)}
+
+/* 友鏈卡片 */
+.links .card,.link-card{background:var(--fn-card);border:1px solid var(--fn-line);
+  border-radius:var(--fn-radius);box-shadow:var(--fn-shadow);
+  transition:transform .18s ease,box-shadow .18s ease}
+.links .card:hover,.link-card:hover{transform:translateY(-3px);box-shadow:var(--fn-shadow-lg)}
+
+/* 搜尋彈窗 */
+.modal-content{background:var(--fn-card);border:1px solid var(--fn-line);border-radius:var(--fn-radius)}
+.modal-content input{font-size:16px}
+
+/* 頁尾 */
+footer{background:transparent;color:var(--fn-ink2);letter-spacing:2px;font-family:var(--fn-serif)}
+.footer-content a{color:var(--fn-accent)}
+
+/* 自建評論（與內文同寬） */
 #fn-comments{display:block;clear:both;width:100%;max-width:100%;box-sizing:border-box;
-margin:2.5em 0 1em;border-top:3px double #cbbfa8;padding-top:1.2em}
+  margin:2.5em 0 1em;border-top:3px double var(--fn-line2);padding-top:1.2em;
+  font-family:var(--fn-sans)}
 #fn-comments *{box-sizing:border-box}
-#fn-comments h3{color:#4a3b2a;letter-spacing:4px}
-.fn-item{display:block;width:100%;border-bottom:1px dashed #cbbfa8;padding:12px 2px}
-.fn-meta{color:#7a6a55;font-size:.85em;margin-bottom:4px}
-.fn-meta b{color:#8a5a3b}
+#fn-comments h3{font-family:var(--fn-serif);color:var(--fn-ink);letter-spacing:4px;
+  border-left:4px solid var(--fn-red);padding-left:12px}
+.fn-item{display:block;width:100%;border-bottom:1px dashed var(--fn-line2);padding:14px 2px}
+.fn-meta{color:var(--fn-ink2);font-size:.88em;margin-bottom:4px}
+.fn-meta b{color:var(--fn-accent2)}
 .fn-form{display:block;width:100%;margin-top:1.4em}
 .fn-form input,.fn-form textarea{display:block;width:100% !important;float:none;
-background:#fffdf7;border:1px solid #cbbfa8;border-radius:4px;
-padding:9px 12px;margin-bottom:10px;font-family:inherit;font-size:16px;color:#2e2418}
-.fn-form textarea{min-height:100px;resize:vertical}
-.fn-form button{display:inline-block;background:#8a5a3b;color:#fdf6ec;border:1px solid #8a5a3b;border-radius:4px;
-padding:9px 26px;font-family:inherit;letter-spacing:4px;cursor:pointer}
-.fn-form button:hover{background:#a4442f}
-.fn-msg{color:#5c7247;font-size:.9em;margin-top:8px}
+  background:#FFFDF7;border:1px solid var(--fn-line2);border-radius:10px;
+  padding:11px 14px;margin-bottom:10px;font-family:inherit;font-size:16px;color:var(--fn-ink)}
+.fn-form input:focus,.fn-form textarea:focus{outline:3px solid rgba(146,64,14,.35);
+  border-color:var(--fn-accent)}
+.fn-form textarea{min-height:110px;resize:vertical}
+.fn-form button{display:inline-flex;align-items:center;justify-content:center;min-height:48px;
+  background:var(--fn-accent);color:#fff;border:1px solid var(--fn-accent);border-radius:999px;
+  padding:10px 34px;font-family:inherit;letter-spacing:4px;cursor:pointer;
+  box-shadow:0 4px 12px rgba(146,64,14,.28);transition:background .18s ease}
+.fn-form button:hover{background:var(--fn-red);border-color:var(--fn-red)}
+.fn-msg{color:#4C6440;font-size:.92em;margin-top:8px}
+
+/* 暗色模式：暖黑手帳，不用藍灰 */
+[data-user-color-scheme="dark"] body{
+  background:repeating-linear-gradient(#241A10,#241A10 31px,#2B2013 32px) !important;
+  color:#E8DCC8 !important}
+[data-user-color-scheme="dark"] #board,[data-user-color-scheme="dark"] .board{
+  background:#2E2114 !important;border-color:#4A3823}
+[data-user-color-scheme="dark"] #navbar{background:linear-gradient(180deg,#2E2114,#241A10) !important}
+[data-user-color-scheme="dark"] .index-header a,[data-user-color-scheme="dark"] .post-title,
+[data-user-color-scheme="dark"] .post-content,[data-user-color-scheme="dark"] .markdown-body,
+[data-user-color-scheme="dark"] .post-content p,[data-user-color-scheme="dark"] .markdown-body p{
+  color:#E8DCC8 !important}
+[data-user-color-scheme="dark"] .index-excerpt,[data-user-color-scheme="dark"] .post-meta{
+  color:#C9B696 !important}
+[data-user-color-scheme="dark"] a{color:#D9A05B}
+[data-user-color-scheme="dark"] .index-card{border-color:#4A3823}
+[data-user-color-scheme="dark"] .index-card:hover{background:#352716}
+[data-user-color-scheme="dark"] #fn-comments h3{color:#E8DCC8}
+[data-user-color-scheme="dark"] .fn-form input,[data-user-color-scheme="dark"] .fn-form textarea{
+  background:#241A10;border-color:#4A3823;color:#E8DCC8}
+
 @media(max-width:640px){
-  #fn-comments{font-size:14px}
-  #fn-comments h3{font-size:17px;letter-spacing:3px}
-  .fn-form input,.fn-form textarea{padding:8px 10px;font-size:15px}
-  .fn-form button{padding:8px 20px;width:100%}
-  .fn-item{padding:9px 2px}
-  .post-content,.markdown-body{font-size:16px}
+  .banner-text,.subtitle{letter-spacing:2px;font-size:1.35rem;line-height:1.6;padding:0 12px}
+  #board,.board{border-radius:12px}
+  .index-card{padding:1.1rem .2rem}
+  .post-content,.markdown-body{font-size:16.5px;line-height:1.9}
+  #fn-comments{font-size:15px}
+  #fn-comments h3{font-size:18px;letter-spacing:3px}
+  .fn-form button{width:100%}
+  .fn-item{padding:11px 2px}
+  #navbar .nav-link{min-height:48px;justify-content:center}
 }
-main{padding-top:0 !important}
-#board{margin-top:-2rem !important}
+@media(prefers-reduced-motion:reduce){
+  *{transition:none !important;animation:none !important}
+}
