@@ -4,6 +4,39 @@
   
   
   <entry>
+    <title>【Hexo 後台連載 06】收尾回顧：五篇取捨清單，與重來一次會改什麼</title>
+    <link href="/2026/12/28/2026-12-28-Hexo-%E5%BE%8C%E5%8F%B0%E9%80%A3%E8%BC%89-06-%E6%94%B6%E5%B0%BE%E5%9B%9E%E9%A1%A7-%E4%BA%94%E7%AF%87%E5%8F%96%E6%8D%A8%E6%B8%85%E5%96%AE-%E8%88%87%E9%87%8D%E4%BE%86%E4%B8%80%E6%AC%A1%E6%9C%83%E6%94%B9%E4%BB%80%E9%BA%BC/"/>
+    <url>/2026/12/28/2026-12-28-Hexo-%E5%BE%8C%E5%8F%B0%E9%80%A3%E8%BC%89-06-%E6%94%B6%E5%B0%BE%E5%9B%9E%E9%A1%A7-%E4%BA%94%E7%AF%87%E5%8F%96%E6%8D%A8%E6%B8%85%E5%96%AE-%E8%88%87%E9%87%8D%E4%BE%86%E4%B8%80%E6%AC%A1%E6%9C%83%E6%94%B9%E4%BB%80%E9%BA%BC/</url>
+    
+    <content type="html"><![CDATA[<blockquote><p>這個連載從「為什麼留著 Hexo」開始，走到寫作、圖片、留言與自動部署。這一篇不加新功能，只做收尾：把五篇的取捨攤開成一張清單，也誠實寫下如果重來一次，我會改哪幾件事。</p></blockquote><h2 id="五篇，其實只回答一個問題"><a href="#五篇，其實只回答一個問題" class="headerlink" title="五篇，其實只回答一個問題"></a>五篇，其實只回答一個問題</h2><p>回頭看，整個專案只在回答一個問題：<strong>靜態網站的簡單，能不能和動態後台的方便同時存在？</strong> 我的答案是把兩者拆開——讀者看到的永遠是靜態產物，寫作者用的後台只負責編輯原始碼，不直接碰正式站。</p><table><thead><tr><th>篇章</th><th>決定</th><th>理由</th></tr></thead><tbody><tr><td>01 為什麼留著 Hexo</td><td>不換 CMS，只補後台</td><td>文章是 Markdown、版本在 Git，搬家成本高、收益低</td></tr><tr><td>02 寫作搬進後台</td><td>列表、即時預覽、草稿分工</td><td>寫作摩擦多半來自切換工具，不是寫本身</td></tr><tr><td>03 圖片不進 Git</td><td>圖片放物件儲存，文章只留連結</td><td>倉庫保持輕，備份與搬移都容易</td></tr><tr><td>04 留言存哪裡</td><td>評論獨立儲存、要有審核</td><td>靜態頁面不該為了留言變成動態站</td></tr><tr><td>05 自動部署</td><td>存檔觸發、失敗就停、部署後驗證</td><td>把「記得做的步驟」變成「系統照做的步驟」</td></tr></tbody></table><p>這張表也是我給想自建後台的人的建議順序：先想清楚要補哪一塊，再動手；不要一開始就想做一個「什麼都有」的系統。</p><h2 id="重來一次，我會先改三件事"><a href="#重來一次，我會先改三件事" class="headerlink" title="重來一次，我會先改三件事"></a>重來一次，我會先改三件事</h2><p><strong>第一，草稿規則第一天就寫死。</strong> Hexo 官方文件寫得很清楚：front matter 的 <code>published</code> 決定文章是否發布，放在 <code>_posts</code> 的文章預設是 <code>true</code>，放在 <code>_drafts</code> 的才是 <code>false</code>。所以只在 <code>_posts</code> 裡寫 <code>draft: true</code> 並不保險，必須同時寫 <code>published: false</code>。這個坑我踩過之後才把規則交給後台自動帶上——重來一次，這會是後台的第一個功能，而不是事後補丁。</p><p><strong>第二，驗證要跟著部署一起設計。</strong> 前幾篇都提過：部署完要自己打開正式站確認。重來一次，我會在流水線的第一版就加上「草稿標題不該出現在首頁」這類檢查，而不是等出事才補。檢查不需要複雜，一支小腳本就夠：</p><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br></pre></td><td class="code"><pre><code class="hljs bash"><span class="hljs-meta">#!/usr/bin/env bash</span><br><span class="hljs-comment"># 部署後驗證：首頁正常、草稿沒有誤上線</span><br><span class="hljs-built_in">set</span> -euo pipefail<br><br>HOME_URL=<span class="hljs-string">&quot;https://example.com/&quot;</span><br>DRAFT_TITLE=<span class="hljs-string">&quot;還沒寫完的文章標題&quot;</span>   <span class="hljs-comment"># 換成你正在寫的草稿標題</span><br><br><span class="hljs-comment"># 1. 首頁要能正常回應</span><br>curl -fsS <span class="hljs-string">&quot;<span class="hljs-variable">$HOME_URL</span>&quot;</span> -o /tmp/home.html<br><span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;首頁檢查通過&quot;</span><br><br><span class="hljs-comment"># 2. 草稿標題不該出現在首頁（出現就代表草稿誤發布，立刻報錯）</span><br><span class="hljs-keyword">if</span> grep -q <span class="hljs-string">&quot;<span class="hljs-variable">$DRAFT_TITLE</span>&quot;</span> /tmp/home.html; <span class="hljs-keyword">then</span><br>  <span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;警告：草稿出現在首頁，請檢查 published 設定&quot;</span> &gt;&amp;2<br>  <span class="hljs-built_in">exit</span> 1<br><span class="hljs-keyword">fi</span><br><span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;草稿未誤上線&quot;</span><br></code></pre></td></tr></table></figure><p><strong>第三，手機版不是最後才看的事。</strong> 後台我自己最常用手機打開，菜單、下拉、儲存按鈕在窄螢幕下擠在一起，是最容易被忽略、也最影響心情的問題。重來一次，每個畫面做完就先在手機寬度下點一遍——打開菜單、點進每一頁、存一次草稿——再談桌面版的美觀。</p><h2 id="還沒做完的，誠實列出來"><a href="#還沒做完的，誠實列出來" class="headerlink" title="還沒做完的，誠實列出來"></a>還沒做完的，誠實列出來</h2><p>收尾不等於完美。還留在清單上的有：圖片上傳時自動壓縮、後台操作紀錄更完整、舊留言的顯示再打磨。這些都不影響日常寫作，所以我選擇先停在「夠用、穩定、自己測得過」的狀態。<strong>個人專案最怕的不是功能少，而是每個功能都半成品。</strong></p><p>如果你也想替自己的靜態部落格補一個後台，我的順序建議是：先確認原始碼與產物的分工，再做草稿與發布的規則，然後是圖片與留言，最後把部署與驗證自動化。每一步都小到可以自己驗證，整個系統才不會變成新的負擔。</p><h2 id="這一篇先到這裡"><a href="#這一篇先到這裡" class="headerlink" title="這一篇先到這裡"></a>這一篇先到這裡</h2><p>五篇寫完，部落格還是那個部落格，只是寫作的路變短了：打開後台、寫、存草稿、看過再發布，剩下的交給流水線。工具的意義大概就是這樣——不搶戲，只是讓人更願意坐下來寫。</p><p><strong>下一篇預告</strong>：新連載開場，換到 Python Excel／CSV 自動化實戰。先從最常見的痛點開始：把一份亂糟糟的試算表清洗成能用的資料，附完整可跑的範例。</p><h2 id="參考連結"><a href="#參考連結" class="headerlink" title="參考連結"></a>參考連結</h2><ul><li>Hexo 官方文件：Front-matter（<code>published</code> 的預設行為）：<a href="https://hexo.io/docs/front-matter.html">https://hexo.io/docs/front-matter.html</a></li><li>Hexo 官方文件：Writing（草稿與發布流程）：<a href="https://hexo.io/docs/writing.html">https://hexo.io/docs/writing.html</a></li><li>Hexo 官方文件：Commands（generate／deploy／publish）：<a href="https://hexo.io/docs/commands.html">https://hexo.io/docs/commands.html</a></li></ul>]]></content>
+    
+    
+    <categories>
+      
+      <category>專案連載</category>
+      
+    </categories>
+    
+    
+    <tags>
+      
+      <tag>Hexo</tag>
+      
+      <tag>Fluid</tag>
+      
+      <tag>部落格</tag>
+      
+      <tag>自建後台</tag>
+      
+      <tag>專案回顧</tag>
+      
+    </tags>
+    
+  </entry>
+  
+  
+  
+  <entry>
     <title>【Hexo 後台連載 05】按下儲存之後：自動部署流水線怎麼跑</title>
     <link href="/2026/12/27/2026-12-27-Hexo-%E5%BE%8C%E5%8F%B0%E9%80%A3%E8%BC%89-05-%E6%8C%89%E4%B8%8B%E5%84%B2%E5%AD%98%E4%B9%8B%E5%BE%8C-%E8%87%AA%E5%8B%95%E9%83%A8%E7%BD%B2%E6%B5%81%E6%B0%B4%E7%B7%9A%E6%80%8E%E9%BA%BC%E8%B7%91/"/>
     <url>/2026/12/27/2026-12-27-Hexo-%E5%BE%8C%E5%8F%B0%E9%80%A3%E8%BC%89-05-%E6%8C%89%E4%B8%8B%E5%84%B2%E5%AD%98%E4%B9%8B%E5%BE%8C-%E8%87%AA%E5%8B%95%E9%83%A8%E7%BD%B2%E6%B5%81%E6%B0%B4%E7%B7%9A%E6%80%8E%E9%BA%BC%E8%B7%91/</url>
