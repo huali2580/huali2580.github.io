@@ -1,0 +1,753 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-TW" data-default-color-scheme=auto>
+
+
+
+<head>
+  <meta charset="UTF-8">
+
+  <link rel="apple-touch-icon" sizes="76x76" href="/img/fluid.png">
+  <link rel="icon" href="/img/favicon.png">
+  
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+  <meta name="theme-color" content="#3E2A18">
+  <meta name="author" content="Qin風">
+  <meta name="keywords" content="">
+  
+    <meta name="description" content="前幾篇把寫作、圖片、留言都安頓好了。最後一塊拼圖是：文章在後台按下儲存之後，怎麼自己變成正式站上的一頁？這一篇把自動部署流水線拆開來看。  先分清三件事：原始碼、產物、正式站很多人卡在部署，是因為把三樣東西混在一起談。原始碼是 Markdown 文章、主題與設定檔，住在 Git 倉庫裡，有版本紀錄；產物是 Hexo 讀完原始碼後產生的靜態 HTML，預設放在 public&#x2F; 資料夾；正式站則是把">
+<meta property="og:type" content="article">
+<meta property="og:title" content="【Hexo 後台連載 05】按下儲存之後：自動部署流水線怎麼跑">
+<meta property="og:url" content="https://blog.xiaoeis.cc/2026/12/27/2026-12-27-Hexo-%E5%BE%8C%E5%8F%B0%E9%80%A3%E8%BC%89-05-%E6%8C%89%E4%B8%8B%E5%84%B2%E5%AD%98%E4%B9%8B%E5%BE%8C-%E8%87%AA%E5%8B%95%E9%83%A8%E7%BD%B2%E6%B5%81%E6%B0%B4%E7%B7%9A%E6%80%8E%E9%BA%BC%E8%B7%91/index.html">
+<meta property="og:site_name" content="風的筆記">
+<meta property="og:description" content="前幾篇把寫作、圖片、留言都安頓好了。最後一塊拼圖是：文章在後台按下儲存之後，怎麼自己變成正式站上的一頁？這一篇把自動部署流水線拆開來看。  先分清三件事：原始碼、產物、正式站很多人卡在部署，是因為把三樣東西混在一起談。原始碼是 Markdown 文章、主題與設定檔，住在 Git 倉庫裡，有版本紀錄；產物是 Hexo 讀完原始碼後產生的靜態 HTML，預設放在 public&#x2F; 資料夾；正式站則是把">
+<meta property="og:locale" content="zh_TW">
+<meta property="article:published_time" content="2026-12-27T11:23:00.000Z">
+<meta property="article:modified_time" content="2026-12-28T13:42:10.473Z">
+<meta property="article:author" content="Qin風">
+<meta property="article:tag" content="Hexo">
+<meta property="article:tag" content="Fluid">
+<meta property="article:tag" content="部落格">
+<meta property="article:tag" content="自建後台">
+<meta property="article:tag" content="自動部署">
+<meta name="twitter:card" content="summary_large_image">
+  
+  
+  
+  <title>【Hexo 後台連載 05】按下儲存之後：自動部署流水線怎麼跑 - 風的筆記</title>
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/github-markdown-css/4.0.0/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/hint.css/2.7.0/hint.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.css" />
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css">
+
+
+<link  rel="stylesheet" href="/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
+  
+
+
+
+  
+<link rel="stylesheet" href="/css/journal.css?v=8.css">
+
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"blog.xiaoeis.cc","root":"/","version":"1.9.8","typing":{"enable":false,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#a4442f","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":true,"follow_dnt":"flase","baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":"0nGT8KdIV5KDJ5kdzXUpqkl0-MdYXbMMI","app_key":"Pok8wm5pLzyfNegp3ROoI48E","server_url":"https://0ngt8kdi.api.lncldglobal.com","path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/js/utils.js" ></script>
+  <script  src="/js/color-schema.js" ></script>
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+    
+  
+
+
+
+  
+<meta name="generator" content="Hexo 7.3.0"></head>
+
+
+<body>
+  
+
+  <header>
+    
+
+<div class="header-inner" style="height: 70vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/">
+      <strong>風的筆記</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/" target="_self">
+                <i class="iconfont icon-home-fill"></i>
+                <span>首頁</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/archives/" target="_self">
+                <i class="iconfont icon-archive-fill"></i>
+                <span>歸檔</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/categories/" target="_self">
+                <i class="iconfont icon-category-fill"></i>
+                <span>分類</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/tags/" target="_self">
+                <i class="iconfont icon-tags-fill"></i>
+                <span>標籤</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/about/" target="_self">
+                <i class="iconfont icon-user-fill"></i>
+                <span>關於</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/links/" target="_self">
+                <i class="iconfont icon-link-fill"></i>
+                <span>連結</span>
+              </a>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <i class="iconfont icon-search"></i>
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
+              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+  
+
+<div id="banner" class="banner" parallax=true
+     style="background: url('/img/default.png') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle">【Hexo 後台連載 05】按下儲存之後：自動部署流水線怎麼跑</span>
+          
+        </div>
+
+        
+          
+  <div class="mt-3">
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2026-12-27 19:23" pubdate>
+          2026年12月27日 晚上
+        </time>
+      </span>
+    
+  </div>
+
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          1.6k 字
+        
+      </span>
+    
+
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-clock-fill"></i>
+        
+        
+        
+          14 分鐘
+        
+      </span>
+    
+
+    
+    
+      
+        <span id="leancloud-page-views-container" class="post-meta" style="display: none">
+          <i class="iconfont icon-eye" aria-hidden="true"></i>
+          <span id="leancloud-page-views"></span> 次
+        </span>
+        
+      
+      
+    
+  </div>
+
+
+        
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+</div>
+
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+
+    </div>
+
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            <h1 id="seo-header">【Hexo 後台連載 05】按下儲存之後：自動部署流水線怎麼跑</h1>
+            
+            
+              <div class="markdown-body">
+                
+                <blockquote>
+<p>前幾篇把寫作、圖片、留言都安頓好了。最後一塊拼圖是：文章在後台按下儲存之後，怎麼自己變成正式站上的一頁？這一篇把自動部署流水線拆開來看。</p>
+</blockquote>
+<h2 id="先分清三件事：原始碼、產物、正式站"><a href="#先分清三件事：原始碼、產物、正式站" class="headerlink" title="先分清三件事：原始碼、產物、正式站"></a>先分清三件事：原始碼、產物、正式站</h2><p>很多人卡在部署，是因為把三樣東西混在一起談。<strong>原始碼</strong>是 Markdown 文章、主題與設定檔，住在 Git 倉庫裡，有版本紀錄；<strong>產物</strong>是 Hexo 讀完原始碼後產生的靜態 HTML，預設放在 <code>public/</code> 資料夾；<strong>正式站</strong>則是把產物交給讀者的地方，可能是 GitHub Pages，也可能是自己的主機。</p>
+<p>Hexo 官方指令裡，這條鏈很清楚：<code>hexo generate</code> 產生靜態檔案，<code>hexo deploy</code> 部署網站，而且 <code>hexo generate --deploy</code> 可以產生完直接部署、<code>hexo deploy --generate</code> 可以部署前先產生。自動化要做的，不過是把這幾步從「人手打指令」改成「事件觸發、機器照順序跑」，再加上失敗時不要把壞掉的版本推上線。</p>
+<h2 id="流水線的四個階段"><a href="#流水線的四個階段" class="headerlink" title="流水線的四個階段"></a>流水線的四個階段</h2><p>我把流程拆成四段，每段只負責一件事，出了問題也知道是哪一段：</p>
+<ol>
+<li><strong>觸發</strong>：原始碼有新的 commit 進到主分支，或後台存檔後完成 commit 與 push，就啟動一次部署。草稿也一樣會觸發——差別在下一步。</li>
+<li><strong>產生</strong>：先 <code>hexo clean</code> 清掉舊產物與快取，再 <code>hexo generate</code> 重新產生。先 clean 很重要，否則刪掉的文章可能留下「幽靈頁面」，改了主題也可能吃到舊快取。</li>
+<li><strong>部署</strong>：把 <code>public/</code> 的內容同步到正式站。同步方式有很多種：<code>hexo-deployer-git</code> 把產物推到另一個 Git 分支、rsync 增量同步到主機、或 CI 直接上傳產物。原則只有一個：<strong>正式站只放產物，不放原始碼</strong>。</li>
+<li><strong>驗證</strong>：部署完自己打開正式站確認——首頁回應正常、新文章出現、草稿沒有出現。沒有驗證的部署，只是「應該有成功」。</li>
+</ol>
+<h2 id="草稿為什麼不會誤上線"><a href="#草稿為什麼不會誤上線" class="headerlink" title="草稿為什麼不會誤上線"></a>草稿為什麼不會誤上線</h2><p>這裡有個我親身學到的教訓，值得寫下來：Hexo 文章的 front matter 裡，<code>draft: true</code> 和 <code>published: false</code> 是兩回事。只寫 <code>draft: true</code>，在某些設定下文章仍可能被產生出來；要確保草稿不上線，兩個標記一起寫，並且在產生後實際檢查產物裡有沒有這篇文章。</p>
+<figure class="highlight yaml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><code class="hljs yaml"><span class="hljs-meta">---</span><br><span class="hljs-attr">title:</span> <span class="hljs-string">還沒寫完的文章</span><br><span class="hljs-attr">date:</span> <span class="hljs-number">2026-12-27 19:23:00</span><br><span class="hljs-attr">tags:</span><br>  <span class="hljs-bullet">-</span> <span class="hljs-string">Hexo</span><br><span class="hljs-attr">categories:</span><br>  <span class="hljs-bullet">-</span> <span class="hljs-string">專案連載</span><br><span class="hljs-attr">draft:</span> <span class="hljs-literal">true</span>        <span class="hljs-comment"># 標記為草稿</span><br><span class="hljs-attr">published:</span> <span class="hljs-literal">false</span>   <span class="hljs-comment"># 明確不發布，兩者一起寫才保險</span><br><span class="hljs-meta">---</span><br></code></pre></td></tr></table></figure>
+
+<p>後台存草稿時自動帶上這兩個標記，按下發布時才移除，寫作者就不用每次自己記。<strong>把容易忘的規則交給程式，是後台存在的意義之一。</strong></p>
+<h2 id="一個最小可用的部署腳本"><a href="#一個最小可用的部署腳本" class="headerlink" title="一個最小可用的部署腳本"></a>一個最小可用的部署腳本</h2><p>如果正式站是自己的主機，流水線可以先從一支小腳本開始，不必一上來就全套 CI：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br></pre></td><td class="code"><pre><code class="hljs bash"><span class="hljs-meta">#!/usr/bin/env bash</span><br><span class="hljs-comment"># 自動部署：拉最新原始碼 → 產生靜態檔 → 同步 → 驗證</span><br><span class="hljs-built_in">set</span> -euo pipefail  <span class="hljs-comment"># 任一步失敗就停，不要帶著錯誤繼續部署</span><br><br><span class="hljs-built_in">cd</span> /path/to/blog-source<br><br><span class="hljs-comment"># 1. 取得最新原始碼（後台存檔會先 commit + push 到這裡）</span><br>git pull --ff-only<br><br><span class="hljs-comment"># 2. 清快取後重新產生，避免幽靈頁面</span><br>npx hexo clean<br>npx hexo generate<br><br><span class="hljs-comment"># 3. 同步產物到正式站目錄（--delete 讓已刪文章真的消失）</span><br>rsync -a --delete public/ /path/to/web-root/<br><br><span class="hljs-comment"># 4. 驗證：首頁要回 200，草稿標題不該出現在首頁</span><br>curl -fsS https://example.com/ -o /tmp/home.html<br><span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;部署完成，首頁檢查通過&quot;</span><br></code></pre></td></tr></table></figure>
+
+<p><code>set -euo pipefail</code> 是這支腳本最重要的一行：產生失敗就停在原地，正式站維持上一版。部署系統的第一原則不是快，而是<strong>失敗時不要把網站弄壞</strong>。</p>
+<h2 id="換成-GitHub-Actions-也一樣"><a href="#換成-GitHub-Actions-也一樣" class="headerlink" title="換成 GitHub Actions 也一樣"></a>換成 GitHub Actions 也一樣</h2><p>如果原始碼放在 GitHub，觸發與執行可以交給 GitHub Actions：workflow 是放在 <code>.github/workflows/</code> 的 YAML 檔，寫明「push 到主分支時」要跑哪些步驟。骨架長這樣：</p>
+<figure class="highlight yaml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><code class="hljs yaml"><span class="hljs-attr">name:</span> <span class="hljs-string">Deploy</span> <span class="hljs-string">Hexo</span><br><span class="hljs-attr">on:</span><br>  <span class="hljs-attr">push:</span><br>    <span class="hljs-attr">branches:</span> [<span class="hljs-string">main</span>]   <span class="hljs-comment"># 原始碼進主分支就觸發</span><br><span class="hljs-attr">jobs:</span><br>  <span class="hljs-attr">build:</span><br>    <span class="hljs-attr">runs-on:</span> <span class="hljs-string">ubuntu-latest</span><br>    <span class="hljs-attr">steps:</span><br>      <span class="hljs-bullet">-</span> <span class="hljs-attr">uses:</span> <span class="hljs-string">actions/checkout@v4</span>        <span class="hljs-comment"># 取出原始碼</span><br>      <span class="hljs-bullet">-</span> <span class="hljs-attr">uses:</span> <span class="hljs-string">actions/setup-node@v4</span>      <span class="hljs-comment"># 準備 Node.js 環境</span><br>        <span class="hljs-attr">with:</span><br>          <span class="hljs-attr">node-version:</span> <span class="hljs-number">20</span><br>      <span class="hljs-bullet">-</span> <span class="hljs-attr">run:</span> <span class="hljs-string">npm</span> <span class="hljs-string">ci</span>                      <span class="hljs-comment"># 依 lockfile 安裝依賴</span><br>      <span class="hljs-bullet">-</span> <span class="hljs-attr">run:</span> <span class="hljs-string">npx</span> <span class="hljs-string">hexo</span> <span class="hljs-string">clean</span> <span class="hljs-string">&amp;&amp;</span> <span class="hljs-string">npx</span> <span class="hljs-string">hexo</span> <span class="hljs-string">generate</span>  <span class="hljs-comment"># 產生靜態檔</span><br>      <span class="hljs-comment"># 最後一步把 public/ 部署到你的正式站（Pages 或主機）</span><br></code></pre></td></tr></table></figure>
+
+<p>要注意兩件事：一是金鑰與權杖放進 Secrets，不要寫進 YAML 或設定檔再 commit；二是用 <code>hexo-deployer-git</code> 時它會 force push 產物分支，所以產物分支不要手改，所有修改都回到原始碼。Hexo 官方文件也提醒，<code>hexo clean &amp;&amp; hexo deploy</code> 是建議的組合，道理和前面一樣：先清乾淨，再部署。</p>
+<h2 id="常見錯誤清單"><a href="#常見錯誤清單" class="headerlink" title="常見錯誤清單"></a>常見錯誤清單</h2><ul>
+<li><strong>改了文章，正式站沒變</strong>：先看流水線有沒有被觸發、產生步驟有沒有失敗，再懷疑快取；不要一開始就重裝環境。</li>
+<li><strong>草稿出現在正式站</strong>：檢查 front matter 是否同時有 <code>draft: true</code> 與 <code>published: false</code>，並確認產物裡真的沒有這篇。</li>
+<li><strong>刪掉的文章還在</strong>：同步時少了刪除舊檔的步驟（例如 rsync 少了 <code>--delete</code>），或沒先 <code>hexo clean</code>。</li>
+<li><strong>自訂網域部署後消失</strong>：用 Git 方式部署到 Pages 時，<code>CNAME</code> 檔案要放在 <code>source/</code> 裡，讓每次產生都帶上它。</li>
+<li><strong>部署成功但頁面空白</strong>：多半是產物路徑或站點根路徑（<code>root</code> 設定）對不上，先在本地 <code>hexo server</code> 確認產物本身沒問題，再查部署。</li>
+</ul>
+<h2 id="這一篇先到這裡"><a href="#這一篇先到這裡" class="headerlink" title="這一篇先到這裡"></a>這一篇先到這裡</h2><p>自動部署的本質，是把「我記得要做的步驟」變成「系統每次都照做的步驟」：觸發、產生、部署、驗證，失敗就停、草稿不上線、部署完自己檢查。做到這裡，這個自建後台的骨架就完整了——寫作、圖片、留言、部署，各就其位。</p>
+<p><strong>下一篇預告</strong>：系列收尾與回顧。把這五篇的取捨整理成一張清單，也聊聊如果重來一次，哪些會做得不一樣；之後就換下一個連載主題登場。</p>
+<h2 id="參考連結"><a href="#參考連結" class="headerlink" title="參考連結"></a>參考連結</h2><ul>
+<li>Hexo 官方指令文件（generate &#x2F; deploy 選項）：<a target="_blank" rel="noopener" href="https://hexo.io/zh-tw/docs/commands.html">https://hexo.io/zh-tw/docs/commands.html</a></li>
+<li>Hexo 官方 GitHub Pages 部署教學（含一鍵部署）：<a target="_blank" rel="noopener" href="https://hexo.io/docs/github-pages.html">https://hexo.io/docs/github-pages.html</a></li>
+<li>hexo-deployer-git 說明（force push 行為、CNAME 注意事項）：<a target="_blank" rel="noopener" href="https://github.com/hexojs/hexo-deployer-git">https://github.com/hexojs/hexo-deployer-git</a></li>
+<li>GitHub 官方文件：設定 Pages 發布來源（分支或 Actions）：<a target="_blank" rel="noopener" href="https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site?apiVersion=2022-11-28">https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site?apiVersion=2022-11-28</a></li>
+</ul>
+
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/%E5%B0%88%E6%A1%88%E9%80%A3%E8%BC%89/" class="category-chain-item">專案連載</a>
+  
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
+  
+    <div class="post-meta">
+      <i class="iconfont icon-tags"></i>
+      
+        <a href="/tags/Hexo/" class="print-no-link">#Hexo</a>
+      
+        <a href="/tags/Fluid/" class="print-no-link">#Fluid</a>
+      
+        <a href="/tags/%E9%83%A8%E8%90%BD%E6%A0%BC/" class="print-no-link">#部落格</a>
+      
+        <a href="/tags/%E8%87%AA%E5%BB%BA%E5%BE%8C%E5%8F%B0/" class="print-no-link">#自建後台</a>
+      
+        <a href="/tags/%E8%87%AA%E5%8B%95%E9%83%A8%E7%BD%B2/" class="print-no-link">#自動部署</a>
+      
+    </div>
+  
+</div>
+
+
+              
+  
+
+  <div class="license-box my-3">
+    <div class="license-title">
+      <div>【Hexo 後台連載 05】按下儲存之後：自動部署流水線怎麼跑</div>
+      <div>https://blog.xiaoeis.cc/2026/12/27/2026-12-27-Hexo-後台連載-05-按下儲存之後-自動部署流水線怎麼跑/</div>
+    </div>
+    <div class="license-meta">
+      
+        <div class="license-meta-item">
+          <div>作者</div>
+          <div>Qin風</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>發布於</div>
+          <div>2026年12月27日</div>
+        </div>
+      
+      
+      
+        <div class="license-meta-item">
+          <div>許可協議</div>
+          <div>
+            
+              
+              
+                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="BY - 署名">
+                    <i class="iconfont icon-cc-by"></i>
+                  </span>
+                </a>
+              
+            
+          </div>
+        </div>
+      
+    </div>
+    <div class="license-icon iconfont"></div>
+  </div>
+
+
+
+              
+                <div class="post-prevnext my-3">
+                  <article class="post-prev col-6">
+                    
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                      <a href="/2026/12/27/2026-12-27-USB-%E8%B3%87%E6%96%99%E5%A4%BE%E8%AE%8A%E6%8D%B7%E5%BE%91-%E9%96%8B%E6%A9%9F%E8%AE%8A%E6%85%A2-%E6%88%91%E5%92%8C%E4%B8%80%E9%9A%BB%E6%8C%96%E7%A4%A6%E8%A0%95%E8%9F%B2%E7%9A%84%E5%8D%81%E5%85%AD%E5%A4%A9/" title="USB 資料夾變捷徑、開機變慢：我和一隻挖礦蠕蟲的十六天">
+                        <span class="hidden-mobile">USB 資料夾變捷徑、開機變慢：我和一隻挖礦蠕蟲的十六天</span>
+                        <span class="visible-mobile">下一篇</span>
+                        <i class="iconfont icon-arrowright"></i>
+                      </a>
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+  
+  
+
+
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+  <aside class="sidebar" style="margin-left: -1rem">
+    <div id="toc">
+  <p class="toc-header">
+    <i class="iconfont icon-list"></i>
+    <span>目錄</span>
+  </p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+
+
+  </aside>
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+
+
+
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜尋</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">關鍵字</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+  
+    <div class="footer-content">
+       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a>
+    </div>
+  
+  
+    <div class="statistics">
+  
+  
+
+  
+    
+      <span id="leancloud-site-pv-container" style="display: none">
+        總訪問量 
+        <span id="leancloud-site-pv"></span>
+         次
+      </span>
+    
+    
+      <span id="leancloud-site-uv-container" style="display: none">
+        總訪客數 
+        <span id="leancloud-site-uv"></span>
+         人
+      </span>
+    
+    
+
+  
+
+</div>
+
+  
+  
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="https://lib.baomitu.com/jquery/3.6.4/jquery.min.js" ></script>
+<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
+<script  src="/js/events.js" ></script>
+<script  src="/js/plugins.js" ></script>
+
+
+
+
+
+  
+    <script  src="/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/tocbot/4.20.1/tocbot.min.js', function() {
+    var toc = jQuery('#toc');
+    if (toc.length === 0 || !window.tocbot) { return; }
+    var boardCtn = jQuery('#board-ctn');
+    var boardTop = boardCtn.offset().top;
+
+    window.tocbot.init(Object.assign({
+      tocSelector     : '#toc-body',
+      contentSelector : '.markdown-body',
+      linkClass       : 'tocbot-link',
+      activeLinkClass : 'tocbot-active-link',
+      listClass       : 'tocbot-list',
+      isCollapsedClass: 'tocbot-is-collapsed',
+      collapsibleClass: 'tocbot-is-collapsible',
+      scrollSmooth    : true,
+      includeTitleTags: true,
+      headingsOffset  : -boardTop,
+    }, CONFIG.toc));
+    if (toc.find('.toc-list-item').length > 0) {
+      toc.css('visibility', 'visible');
+    }
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('tocbot' in window) {
+        tocbot.refresh();
+        var toc = jQuery('#toc');
+        if (toc.length === 0 || !tocbot) {
+          return;
+        }
+        if (toc.find('.toc-list-item').length > 0) {
+          toc.css('visibility', 'visible');
+        }
+      }
+    });
+  });
+</script>
+
+
+  <script src=https://lib.baomitu.com/clipboard.js/2.0.11/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/anchor-js/5.0.0/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('anchors' in window) {
+        anchors.removeAll();
+        var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+        var res = [];
+        for (var item of el) {
+          res.push('.markdown-body > ' + item.trim());
+        }
+        if (CONFIG.anchorjs.placement === 'left') {
+          anchors.options.class = 'anchorjs-link-left';
+        }
+        anchors.add(res.join(', '));
+      }
+    });
+  });
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.js', function() {
+    Fluid.plugins.fancyBox();
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  <script defer src="/js/leancloud.js" ></script>
+
+  <script  src="/js/local-search.js" ></script>
+
+
+
+
+  
+<script src="/js/comments.js?v=7.js"></script>
+<script src="/js/banner-config.js?v=4.js"></script>
+<script src="/js/banner.js?v=7.js"></script>
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">博客在允許 JavaScript 運行的環境下瀏覽效果更佳</div>
+  </noscript>
+<script src="/live2dw/lib/L2Dwidget.min.js?094cbace49a39548bed64abff5988b05"></script><script>L2Dwidget.init({"pluginRootPath":"live2dw/","pluginJsPath":"lib/","pluginModelPath":"assets/","tagMode":false,"log":false,"model":{"jsonPath":"/live2dw/assets/shizuku.model.json"},"display":{"position":"right","width":150,"height":300},"mobile":{"show":false},"react":{"opacity":0.7}});</script></body>
+</html>
