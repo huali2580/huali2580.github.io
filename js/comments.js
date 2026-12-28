@@ -25,11 +25,23 @@
     "border-radius:4px;padding:9px 26px;font-family:inherit;letter-spacing:4px;cursor:pointer'>送出留言</button>" +
     "<div class='fn-msg' id='fn-msg' style='color:#5c7247;font-size:.9em;margin-top:8px'></div></form>";
   var board = document.querySelector("#board .container") || document.querySelector("#board");
-  if (board) board.appendChild(box); else document.body.appendChild(box);
+  var mounted = false;
+  function mount() {
+    if (mounted) return; mounted = true;
+    if (board) board.appendChild(box); else document.body.appendChild(box);
+    bindForm();
+    fetch(API + "/api/views?path=" + encodeURIComponent(path))
+      .then(function (r) { return r.json(); })
+      .then(function (d) { if (d.count) document.getElementById("fn-views").textContent = "這篇被讀了 " + d.count + " 次"; })
+      .catch(function () {});
+  }
   function load() {
     fetch(API + "/api/comments?path=" + encodeURIComponent(path))
       .then(function (r) { return r.json(); })
       .then(function (d) {
+        // 單篇關閉評論（front matter comment: false）：不顯示留言區
+        if (d.disabled) return;
+        mount();
         var list = document.getElementById("fn-list");
         if (!d.comments || !d.comments.length) { list.innerHTML = "<p style='color:#7a6a55'>還沒有留言，來坐第一張椅子。</p>"; return; }
         list.innerHTML = d.comments.map(function (c) {
@@ -38,13 +50,13 @@
             esc(c.content).replace(/\n/g, "<br>") + "</div></div>";
         }).join("");
       })
-      .catch(function () { document.getElementById("fn-list").textContent = "留言載入失敗，請稍後再試。"; });
+      .catch(function () {
+        mount();
+        document.getElementById("fn-list").textContent = "留言載入失敗，請稍後再試。";
+      });
   }
-  fetch(API + "/api/views?path=" + encodeURIComponent(path))
-    .then(function (r) { return r.json(); })
-    .then(function (d) { if (d.count) document.getElementById("fn-views").textContent = "這篇被讀了 " + d.count + " 次"; })
-    .catch(function () {});
   load();
+  function bindForm() {
   document.getElementById("fn-form").addEventListener("submit", function (e) {
     e.preventDefault();
     var f = e.target, msg = document.getElementById("fn-msg");
@@ -57,4 +69,5 @@
       })
       .catch(function () { msg.textContent = "送出失敗，請稍後再試。"; });
   });
+  }
 })();
