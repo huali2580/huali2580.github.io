@@ -11,6 +11,42 @@
   </url>
   
   <url>
+    <loc>https://blog.xiaoeis.cc/2026/12/27/2026-12-27-USB-%E8%B3%87%E6%96%99%E5%A4%BE%E8%AE%8A%E6%8D%B7%E5%BE%91-%E9%96%8B%E6%A9%9F%E8%AE%8A%E6%85%A2-%E6%88%91%E5%92%8C%E4%B8%80%E9%9A%BB%E6%8C%96%E7%A4%A6%E8%A0%95%E8%9F%B2%E7%9A%84%E5%8D%81%E5%85%AD%E5%A4%A9/</loc>
+    
+    <lastmod>2026-12-28</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://blog.xiaoeis.cc/2026/12/28/2026-12-28-Hexo-%E5%BE%8C%E5%8F%B0%E9%80%A3%E8%BC%89-06-%E6%94%B6%E5%B0%BE%E5%9B%9E%E9%A1%A7-%E4%BA%94%E7%AF%87%E5%8F%96%E6%8D%A8%E6%B8%85%E5%96%AE-%E8%88%87%E9%87%8D%E4%BE%86%E4%B8%80%E6%AC%A1%E6%9C%83%E6%94%B9%E4%BB%80%E9%BA%BC/</loc>
+    
+    <lastmod>2026-12-28</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://blog.xiaoeis.cc/about/index.html</loc>
+    
+    <lastmod>2026-12-28</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://blog.xiaoeis.cc/batch3-test-page/index.html</loc>
+    
+    <lastmod>2026-12-28</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
     <loc>https://blog.xiaoeis.cc/2023/12/21/%E6%88%91%E7%9A%84%E5%AF%A6%E7%BF%92%E7%9A%84%E6%97%A5%E5%B8%B8/</loc>
     
     <lastmod>2026-12-28</lastmod>
@@ -83,7 +119,7 @@
   </url>
   
   <url>
-    <loc>https://blog.xiaoeis.cc/2026/06/13/%E7%BA%8C%E6%9B%B4/</loc>
+    <loc>https://blog.xiaoeis.cc/2026/06/16/%E6%84%9F%E8%A6%BA%E5%BE%88%E4%B8%8D%E8%88%92%E6%9C%8D/</loc>
     
     <lastmod>2026-12-28</lastmod>
     
@@ -92,7 +128,7 @@
   </url>
   
   <url>
-    <loc>https://blog.xiaoeis.cc/2026/06/16/%E6%84%9F%E8%A6%BA%E5%BE%88%E4%B8%8D%E8%88%92%E6%9C%8D/</loc>
+    <loc>https://blog.xiaoeis.cc/2026/06/13/%E7%BA%8C%E6%9B%B4/</loc>
     
     <lastmod>2026-12-28</lastmod>
     
@@ -282,33 +318,6 @@
   
   <url>
     <loc>https://blog.xiaoeis.cc/2026/12/27/2026-12-27-Hexo-%E5%BE%8C%E5%8F%B0%E9%80%A3%E8%BC%89-05-%E6%8C%89%E4%B8%8B%E5%84%B2%E5%AD%98%E4%B9%8B%E5%BE%8C-%E8%87%AA%E5%8B%95%E9%83%A8%E7%BD%B2%E6%B5%81%E6%B0%B4%E7%B7%9A%E6%80%8E%E9%BA%BC%E8%B7%91/</loc>
-    
-    <lastmod>2026-12-28</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://blog.xiaoeis.cc/2026/12/27/2026-12-27-USB-%E8%B3%87%E6%96%99%E5%A4%BE%E8%AE%8A%E6%8D%B7%E5%BE%91-%E9%96%8B%E6%A9%9F%E8%AE%8A%E6%85%A2-%E6%88%91%E5%92%8C%E4%B8%80%E9%9A%BB%E6%8C%96%E7%A4%A6%E8%A0%95%E8%9F%B2%E7%9A%84%E5%8D%81%E5%85%AD%E5%A4%A9/</loc>
-    
-    <lastmod>2026-12-28</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://blog.xiaoeis.cc/2026/12/28/2026-12-28-Hexo-%E5%BE%8C%E5%8F%B0%E9%80%A3%E8%BC%89-06-%E6%94%B6%E5%B0%BE%E5%9B%9E%E9%A1%A7-%E4%BA%94%E7%AF%87%E5%8F%96%E6%8D%A8%E6%B8%85%E5%96%AE-%E8%88%87%E9%87%8D%E4%BE%86%E4%B8%80%E6%AC%A1%E6%9C%83%E6%94%B9%E4%BB%80%E9%BA%BC/</loc>
-    
-    <lastmod>2026-12-28</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://blog.xiaoeis.cc/about/index.html</loc>
     
     <lastmod>2026-12-28</lastmod>
     
